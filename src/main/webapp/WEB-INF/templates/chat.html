@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaChat | Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="/chatbot/assets/css/theme.css" />
+</head>
+<body>
+    <main class="app-shell">
+        <section id="chatLayout" class="chat-layout">
+            <aside id="chatSidebar" class="sidebar animate__animated animate__fadeInLeft">
+                <div class="sidebar-head">
+                    <div class="brand-mark brand-font"><i class="ri-openai-fill"></i> NovaChat</div>
+                    <button id="sidebarToggle" class="menu-icon-btn" type="button" aria-label="Toggle sidebar">
+                        <i class="ri-menu-2-line"></i>
+                    </button>
+                </div>
+
+                <button id="newChatBtn" class="menu-item menu-item-solid" type="button">
+                    <i class="ri-add-line"></i>
+                    <span>New Chat</span>
+                </button>
+
+                <div class="history-wrap">
+                    <p class="label">Recent Chats</p>
+                    <div id="chatList" class="history-box"></div>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <button id="refreshBtn" class="menu-item" type="button">
+                        <i class="ri-refresh-line"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button id="themeToggle" class="menu-item theme-toggle" type="button">
+                        <i class="ri-sun-line sun"></i>
+                        <i class="ri-moon-line moon"></i>
+                        <span class="theme-text">Theme</span>
+                    </button>
+                    <button class="menu-item" type="button">
+                        <i class="ri-question-line"></i>
+                        <span>Help Center</span>
+                    </button>
+                    <button id="deactivateBtn" class="menu-item menu-item-danger" type="button">
+                        <i class="ri-user-unfollow-line"></i>
+                        <span>Deactivate Account</span>
+                    </button>
+                    <button id="logoutBtn" class="menu-item menu-item-danger" type="button">
+                        <i class="ri-logout-box-r-line"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </aside>
+
+            <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close sidebar"></button>
+
+            <section class="main-panel animate__animated animate__fadeInUp">
+                <header class="panel-header">
+                    <div class="nav-left">
+                        <button id="mobileSidebarToggle" class="menu-icon-btn only-mobile" type="button" aria-label="Open sidebar">
+                            <i class="ri-menu-2-line"></i>
+                        </button>
+                        <h2 class="panel-title">ChatGPT Style Workspace</h2>
+                    </div>
+                    <div class="topbar-actions">
+                        <button id="openProfileBtn" class="profile-pill" type="button" aria-label="Open profile">S</button>
+                    </div>
+                </header>
+
+                <h1 id="welcomeHeading" class="welcome-title">Welcome back, User</h1>
+
+                <div id="chatBox" class="chat-window"></div>
+
+                <form id="chatForm" class="composer">
+                    <i class="ri-chat-1-line composer-icon"></i>
+                    <input id="chatInput" placeholder="Message NovaChat..." maxlength="1000" required />
+                    <button class="send-btn" type="submit" aria-label="Send message"><i class="ri-arrow-up-line"></i></button>
+                </form>
+                <p id="chatError" class="panel-error"></p>
+            </section>
+        </section>
+
+        <div id="profileModal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <h2 class="modal-title">Edit Profile</h2>
+                    <button id="closeProfileBtn" class="icon-btn" type="button" aria-label="Close"><i class="ri-close-line"></i></button>
+                </div>
+
+                <img
+                    class="avatar-preview"
+                    src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=200&q=80"
+                    alt="Profile avatar"
+                />
+
+                <div class="field">
+                    <label class="label" for="profileUsername">Username</label>
+                    <input id="profileUsername" class="input" type="text" value="Sakshi" />
+                </div>
+
+                <div class="field">
+                    <label class="label" for="profileEmail">Email (Read-only)</label>
+                    <input id="profileEmail" class="input input-readonly" type="email" value="" readonly />
+                </div>
+
+                <div class="field">
+                    <label class="label" for="profileBio">Bio</label>
+                    <textarea id="profileBio" class="input" rows="3" placeholder="IAS Officer"></textarea>
+                </div>
+
+                <button id="saveProfileBtn" class="cta" type="button">Save Changes</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+    <script src="/chatbot/assets/js/theme.js"></script>
+    <script src="/chatbot/assets/js/chat.js"></script>
+</body>
+</html>
